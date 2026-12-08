@@ -1,6 +1,6 @@
 {
   "name": "secure-me-skill",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Install the Secure-Me preproduction security audit skill with evidence graphs and actionable remediation plans.",
   "license": "MIT",
   "author": "hamza-hnt",
