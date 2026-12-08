@@ -88,7 +88,7 @@ npm run test:package
 npm run validate
 ```
 
-The package has no runtime or development dependencies. Its installer and ZIP exporter use Node.js built-ins. The npm archive includes the CLI/exporter, skill tree, README, and package metadata; artwork, publishing docs, tests, and workflow sources are excluded. The package test enforces a 512 KiB compressed-size ceiling.
+The package has no runtime or development dependencies. Its installer and ZIP exporter use Node.js built-ins. The npm archive includes the CLI/exporter, skill tree, README, MIT license, and package metadata; artwork, publishing docs, tests, and workflow sources are excluded. The package test enforces a 512 KiB compressed-size ceiling and checks the `MIT` metadata and identical license texts in the package and self-contained skill.
 
 Each matrix job tests the packed installation, including Claude Code paths and Desktop ZIP export from the installed npm package. These tests verify packaging/installation invariants; successful execution inside Claude is a separate validation and must not be inferred from them.
 
@@ -104,7 +104,7 @@ Consumer installation requires Node.js 22+. Publication uses Node.js 24 and sepa
 
 After successful npm publication, the separate `desktop` job downloads the same run's tested artifacts and runs `node scripts/release.mjs verify-artifacts`. It verifies the release context, both archive digests, and checksum-file content before attaching **secure-me-claude-desktop.zip** and **SHA256SUMS** through `scripts/attach-release.mjs`. Only this attachment job receives `contents: write`; it does not need npm credentials or OIDC publication rights. The attachment helper compares existing same-name assets byte-for-byte and uploads only missing files. A mismatch fails before uploading; existing and unrelated assets are never overwritten.
 
-The ZIP has one top-level `preprod-security-audit/` folder containing the shared `SKILL.md`, `assets/`, and `references/`. Codex-specific `agents/openai.yaml` is excluded. Audit content is copied unchanged from the version being released. This matches Claude's documented folder-based ZIP packaging; keep the shared description within its documented 200-character limit. [Claude custom skills documentation](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), checked November 7, 2026.
+The ZIP has one top-level `preprod-security-audit/` folder containing the shared `SKILL.md`, `LICENSE`, `assets/`, and `references/`. Codex-specific `agents/openai.yaml` is excluded. Audit content is copied unchanged from the version being released. This matches Claude's documented folder-based ZIP packaging; keep the shared description within its documented 200-character limit. [Claude custom skills documentation](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), checked November 7, 2026.
 
 For local packaging checks, the same export is available through:
 

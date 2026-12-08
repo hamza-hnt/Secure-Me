@@ -52,5 +52,12 @@ for (const file of documents) {
 }
 const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 assert.equal(manifest.bin.secureme, 'bin/secureme.cjs');
+assert.equal(manifest.license, 'MIT', 'package.json must declare the MIT license.');
+const lock = JSON.parse(await readFile(join(root, 'package-lock.json'), 'utf8'));
+assert.equal(lock.packages?.['']?.license, 'MIT', 'The lockfile package metadata must declare the MIT license.');
+for (const file of [join(root, 'LICENSE'), join(skill, 'LICENSE')]) assert.ok((await lstat(file)).isFile(), `License must be a regular file: ${file}`);
+const license = await readFile(join(root, 'LICENSE'));
+assert.ok(license.toString('utf8').trim().length > 0, 'The root LICENSE must not be empty.');
+assert.deepEqual(await readFile(join(skill, 'LICENSE')), license, 'Root and portable skill licenses must be byte-identical.');
 for (const folder of ['bin', 'lib']) for (const file of await files(join(root, folder))) assert.ok((await lstat(file)).isFile());
 console.log(`Validated ${controls.size} audit controls, ${skillFiles.length} skill files and ${linkCount} local links.`);

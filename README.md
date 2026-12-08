@@ -17,7 +17,7 @@ The [secure-me-skill npm package](https://www.npmjs.com/package/secure-me-skill)
 | [Install](#install) | [How a review works](#how-a-review-works) | [Scope and limitations](#scope-and-limitations) |
 | [Example usage](#example-usage) | [Audit coverage](#audit-coverage) | [Tests and releases](#tests-and-releases) |
 | [Installation options](#installation-options) | [Focused checks](#focused-checks) | [Maintaining the skill](#maintaining-the-skill) |
-| [Report output](#report-output) | [Optional tools](#optional-tools) | [Repository guide](#repository-guide) |
+| [Report output](#report-output) | [Optional tools](#optional-tools) | [Repository guide](#repository-guide) · [License](#license) |
 
 ## Install
 
@@ -47,7 +47,7 @@ Download the latest [Claude Desktop ZIP](https://github.com/hamza-hnt/Secure-Me/
 npx secure-me-skill@latest export --output secure-me-claude-desktop.zip
 ```
 
-Without `--output`, `export` uses that filename in the current directory. It creates a ZIP for manual import; it does not change Claude account settings. The ZIP contains the `preprod-security-audit/` folder with `SKILL.md`, `assets/`, and `references/`; it omits Codex's `agents/openai.yaml`. The shared audit content is unchanged by export.
+Without `--output`, `export` uses that filename in the current directory. It creates a ZIP for manual import; it does not change Claude account settings. The ZIP contains the `preprod-security-audit/` folder with `SKILL.md`, `LICENSE`, `assets/`, and `references/`; it omits Codex's `agents/openai.yaml`. The shared audit content is unchanged by export.
 
 In Claude Desktop, open **Customize > Skills**, use the add/upload option to import the ZIP, then enable the skill. Claude's custom Skills feature requires **code execution** to be enabled. Account, administrator, hosting, and product settings can affect availability. [Official custom skill instructions](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), checked November 7, 2026.
 
@@ -317,3 +317,9 @@ Commit subjects use `type(scope) : description`, for example `fix(report) : dist
 The lightweight npm package contains the CLI, exporter, complete skill, README, and package metadata. Artwork, development tests, workflows, and publishing docs stay outside the archive. The Desktop ZIP includes only the portable skill folder. README file links use absolute GitHub URLs so they also work on npm.
 
 The baroque banner's [exact prompt and generation method](https://github.com/hamza-hnt/Secure-Me/blob/main/docs/assets/security-baroque-prompt.txt) are recorded in the repository.
+
+## License
+
+Secure-Me's original source code, skill instructions, audit modules, report templates, and documentation are available under the [MIT License](https://github.com/hamza-hnt/Secure-Me/blob/main/LICENSE). Copyright (c) 2026 hamza-hnt.
+
+The npm package declares `MIT` and includes the full license text. An identical copy travels with the installed Codex/Claude Code skill and the Claude Desktop ZIP, so the copyright and permission notice remain available when the skill is redistributed.
